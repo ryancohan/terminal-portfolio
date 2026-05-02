@@ -1,0 +1,322 @@
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* Catppuccin Mocha */
+:root {
+  --bg: #1e1e2e;       /* base */
+  --surface: #181825;  /* mantle */
+  --bar: #11111b;      /* crust */
+  --border: #313244;   /* surface0 */
+  --green: #a6e3a1;    /* green */
+  --dim-green: #94e2d5; /* teal */
+  --text: #cdd6f4;     /* text */
+  --muted: #45475a;    /* surface1 */
+  --muted-bright: #6c7086; /* overlay0 */
+  --error: #f38ba8;    /* red */
+  --yellow: #f9e2af;   /* yellow */
+  --cyan: #89dceb;     /* sky */
+}
+
+html, body, #root {
+  height: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', 'Consolas', monospace;
+  font-size: 14px;
+  line-height: 1.6;
+  overflow: hidden;
+}
+
+/* ── Layout ──────────────────────────────────────────────── */
+
+.terminal-wrapper {
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.terminal {
+  width: 100%;
+  max-width: 900px;
+  height: 100%;
+  max-height: 680px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.6);
+}
+
+/* ── Title bar ───────────────────────────────────────────── */
+
+.terminal-bar {
+  background: var(--bar);
+  padding: 10px 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+  user-select: none;
+}
+
+.dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.dot-red    { background: #ff5f57; }
+.dot-yellow { background: #febc2e; }
+.dot-green  { background: #28c840; }
+
+.bar-title {
+  flex: 1;
+  text-align: center;
+  color: var(--muted-bright);
+  font-size: 12px;
+  margin-right: 36px; /* visual balance against dots */
+}
+
+/* ── Terminal body ───────────────────────────────────────── */
+
+.terminal-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px 20px;
+  cursor: text;
+}
+
+.terminal-body::-webkit-scrollbar {
+  width: 6px;
+}
+.terminal-body::-webkit-scrollbar-track {
+  background: transparent;
+}
+.terminal-body::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 3px;
+}
+
+/* ── Prompt ──────────────────────────────────────────────── */
+
+.prompt-user { color: var(--cyan); }
+.prompt-sep  { color: var(--muted-bright); }
+.prompt-dir  { color: var(--yellow); }
+.prompt-sym  { color: var(--green); }
+
+/* ── History lines ───────────────────────────────────────── */
+
+.history-input {
+  display: flex;
+  flex-wrap: wrap;
+  word-break: break-all;
+}
+
+.history-cmd {
+  color: var(--text);
+}
+
+.output-line {
+  margin: 4px 0 14px 2px;
+}
+
+/* ── Live input line ─────────────────────────────────────── */
+
+.input-line {
+  display: flex;
+  align-items: center;
+  margin-top: 2px;
+}
+
+.terminal-input {
+  background: transparent;
+  border: none;
+  outline: none;
+  color: var(--text);
+  font-family: inherit;
+  font-size: inherit;
+  flex: 1;
+  caret-color: var(--green);
+  min-width: 0;
+}
+
+/* ── Command output helpers ──────────────────────────────── */
+
+.block {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.spacer { height: 6px; }
+
+.label {
+  color: var(--green);
+  font-weight: bold;
+  margin-bottom: 4px;
+}
+
+.muted   { color: var(--muted-bright); }
+.error   { color: var(--error); }
+.c-cyan  { color: var(--cyan); }
+.c-yellow { color: var(--yellow); }
+
+.hint {
+  color: var(--muted);
+  font-size: 12px;
+  margin-top: 8px;
+}
+
+/* ── help ────────────────────────────────────────────────── */
+
+.cmd-table {
+  border-collapse: collapse;
+}
+
+.cmd-table td {
+  padding: 1px 0;
+  vertical-align: top;
+}
+
+.cmd-table td:first-child {
+  color: var(--cyan);
+  padding-right: 20px;
+  min-width: 110px;
+}
+
+/* ── skills ──────────────────────────────────────────────── */
+
+.skill-group {
+  margin-top: 6px;
+}
+
+.category {
+  color: var(--yellow);
+}
+
+/* ── projects ────────────────────────────────────────────── */
+
+.project {
+  margin-top: 10px;
+  padding-left: 12px;
+  border-left: 2px solid var(--border);
+}
+
+.project-name {
+  color: var(--cyan);
+  font-weight: bold;
+}
+
+.tech-stack {
+  color: var(--muted-bright);
+  font-size: 12px;
+  margin-top: 2px;
+}
+
+.project-url {
+  color: var(--dim-green);
+  font-size: 12px;
+}
+
+/* ── contact ─────────────────────────────────────────────── */
+
+.contact-key {
+  color: var(--yellow);
+  display: inline-block;
+  min-width: 100px;
+}
+
+/* ── banner ──────────────────────────────────────────────── */
+
+.banner-name {
+  color: var(--green);
+  font-size: 18px;
+  font-weight: bold;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+.banner-sub {
+  color: var(--muted-bright);
+}
+
+.banner-rule {
+  color: var(--border);
+}
+
+.banner-tip {
+  color: var(--muted-bright);
+}
+
+/* ── Resume modal ────────────────────────────────────────── */
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  padding: 24px;
+  backdrop-filter: blur(4px);
+}
+
+.modal {
+  width: 100%;
+  max-width: 860px;
+  height: 90vh;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.8);
+}
+
+.resume-frame {
+  flex: 1;
+  width: 100%;
+  border: none;
+  background: var(--surface);
+}
+
+/* ── Mobile ──────────────────────────────────────────────── */
+
+@media (max-width: 600px) {
+  .terminal-wrapper {
+    padding: 0;
+  }
+
+  .terminal {
+    max-height: 100vh;
+    border-radius: 0;
+    border: none;
+  }
+
+  body {
+    font-size: 13px;
+  }
+}
